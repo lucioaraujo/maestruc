@@ -31,7 +31,8 @@ struct EntradaCatalogo {
     juce::StringPairArray ambiente;
     juce::String padraoSom;     // expressão do JACK para achar as saídas de áudio
     juce::String abertura;      // "batruc": --abrir/--seed hex; "modular": seed decimal posicional;
-                                // "seed": --seed decimal; "navalha": --abrir projeto; "" = nada
+                                // "seed": --seed decimal; "navalha": --abrir projeto;
+                                // "risco": --abrir .risco e --seed decimal; "" = nada
     juce::String nota;          // o que o app aceita do Maestruc hoje
     // resolvidos para a fonte escolhida
     juce::File programa;        // o executável (ou script de desenvolvimento); vazio = não achado

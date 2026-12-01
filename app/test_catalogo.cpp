@@ -58,8 +58,8 @@ int main() {
         }
     }
     conferir("cada instrumento tem id único, nome e comando de desenvolvimento", camposOk);
-    conferir("os 8 instrumentos publicados dizem onde o pacote instala (Linux, Windows, macOS) e a página oficial",
-             publicados == 8 && instalacaoOk);
+    conferir("os 9 instrumentos publicados dizem onde o pacote instala (Linux, Windows, macOS) e a página oficial",
+             publicados == 9 && instalacaoOk);
 
     conferir("dpkg: um pacote ausente não tem versão", detalhe::versaoDpkg("maestruc-pacote-que-nao-existe").isEmpty());
     const auto dpkgReal = detalhe::versaoDpkg("libc6");
@@ -73,7 +73,18 @@ int main() {
     std::printf("      desenvolvimento: %d de %d acham o script ou build\n", achados, dev.size());
     conferir("desenvolvimento: os 9 aparecem (o Risco inclusive)", dev.size() == 9);
     const auto inst = carregarCatalogo(Fonte::Instalados, aviso);
-    conferir("instalados: só os 8 publicados aparecem", inst.size() == 8);
+    conferir("instalados: os 9 publicados aparecem", inst.size() == 9);
+    conferir("Risco tem abertura de projeto e seed e recebe --maestruc nas duas fontes",
+             [&] {
+                 for (const auto* entries : {&dev, &inst}) {
+                     bool found = false;
+                     for (const auto& entry : *entries)
+                         if (entry.id == "risco")
+                             found = entry.abertura == "risco" && entry.argsFixos.contains("--maestruc");
+                     if (!found) return false;
+                 }
+                 return true;
+             }());
     for (auto& e : inst)
         std::printf("      %-12s %s %s\n", e.nome.toRawUTF8(),
                     e.achado() ? e.programa.getFullPathName().toRawUTF8() : "(não instalado)",

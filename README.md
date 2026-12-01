@@ -16,9 +16,13 @@ AGPL-3.0-or-later ([`LICENSE`](LICENSE))
 
 - **Instruments:** opens the RASGO instruments installed on the computer
   (Batruc, Aquorbium, Rasgo Modular, Navalha 2, Asterismus, Antitotem, Trioio,
-  Rasgo Synth Studio), each with `--maestruc`. An instrument that is not
-  installed shows as NOT INSTALLED, with a link to its official page. Maestruc
-  never downloads or installs anything.
+  Rasgo Synth Studio and Risco), each with `--maestruc`. An instrument that is
+  not installed shows as NOT INSTALLED, with a link to its official page.
+  Maestruc never downloads or installs anything.
+- **Risco:** select a `.risco` project and a decimal seed in the conducting
+  strip. A build with Maestruc Link sends its stereo mix and supports play,
+  stop, BPM, MASTER level and five stem controls inside Maestruc. The mix
+  goes through the same recording and streaming master as the other instruments.
 - **Outputs and stems:** each instrument's sound reaches Maestruc through a
   shared-memory bridge (Windows, macOS and Linux) or, on Linux, through
   PipeWire; level, mute, solo and destination per strip, a Master and a
@@ -96,9 +100,12 @@ AGPL-3.0-or-later ([`LICENSE`](LICENSE))
 
 - **Instrumentos:** abre os instrumentos RASGO instalados no computador
   (Batruc, Aquorbium, Rasgo Modular, Navalha 2, Asterismus, Antitotem, Trioio,
-  Rasgo Synth Studio), cada um com `--maestruc`. Um instrumento não instalado
-  aparece como NÃO INSTALADO, com o link da página oficial. O Maestruc nunca
-  baixa nem instala nada.
+  Rasgo Synth Studio e Risco), cada um com `--maestruc`. Um instrumento não
+  instalado aparece como NÃO INSTALADO, com o link da página oficial. O
+  Maestruc nunca baixa nem instala nada.
+- **Risco:** escolha um projeto `.risco` e uma seed decimal na regência. O
+  Maestruc recebe seu áudio estéreo, controla transporte, BPM, MASTER e cinco
+  canais e grava pelo mesmo mixer e pela mesma cadeia de entrega dos demais.
 - **Saídas e stems:** o som de cada instrumento chega por uma ponte de memória
   compartilhada (Windows, macOS e Linux) ou, no Linux, pelo PipeWire; nível,
   mudo, solo e destino por faixa, Master e fones, cada um no seu aparelho. O
@@ -156,9 +163,13 @@ AGPL-3.0-or-later ([`LICENSE`](LICENSE))
 
 - **Instruments :** ouvre les instruments RASGO installés sur l'ordinateur
   (Batruc, Aquorbium, Rasgo Modular, Navalha 2, Asterismus, Antitotem, Trioio,
-  Rasgo Synth Studio), chacun avec `--maestruc`. Un instrument non installé
-  apparaît comme NON INSTALLÉ, avec le lien de sa page officielle. Maestruc ne
-  télécharge ni n'installe jamais rien.
+  Rasgo Synth Studio et Risco), chacun avec `--maestruc`. Un instrument non
+  installé apparaît comme NON INSTALLÉ, avec le lien de sa page officielle.
+  Maestruc ne télécharge ni n'installe jamais rien.
+- **Risco :** choisissez un projet `.risco` et une graine décimale dans la
+  direction. Maestruc reçoit son audio stéréo, contrôle le transport, le BPM,
+  le MASTER et cinq canaux, puis l'enregistre avec le même mixeur et la même
+  chaîne de livraison que les autres instruments.
 - **Sorties et stems :** le son de chaque instrument arrive par un pont de
   mémoire partagée (Windows, macOS et Linux) ou, sous Linux, par PipeWire ;
   niveau, muet, solo et destination par tranche, Master et casque, chacun sur
@@ -213,9 +224,13 @@ AGPL-3.0-or-later ([`LICENSE`](LICENSE))
 
 - **Instrumentos:** abre los instrumentos RASGO instalados en el ordenador
   (Batruc, Aquorbium, Rasgo Modular, Navalha 2, Asterismus, Antitotem, Trioio,
-  Rasgo Synth Studio), cada uno con `--maestruc`. Un instrumento no instalado
-  aparece como NO INSTALADO, con el enlace a su página oficial. Maestruc nunca
-  descarga ni instala nada.
+  Rasgo Synth Studio y Risco), cada uno con `--maestruc`. Un instrumento no
+  instalado aparece como NO INSTALADO, con el enlace a su página oficial.
+  Maestruc nunca descarga ni instala nada.
+- **Risco:** elige un proyecto `.risco` y una semilla decimal en la dirección.
+  Maestruc recibe su audio estéreo, controla transporte, BPM, MASTER y cinco
+  canales, y lo graba con el mismo mezclador y la misma cadena de entrega que
+  los demás instrumentos.
 - **Salidas y stems:** el sonido de cada instrumento llega por un puente de
   memoria compartida (Windows, macOS y Linux) o, en Linux, por PipeWire; nivel,
   silencio, solo y destino por tira, Master y auriculares, cada uno en su

@@ -620,6 +620,7 @@ private:
             auto* l = regencia_[static_cast<int>(i)];
             const auto& ab = apps_[i].e.abertura;
             l->abertura = ab == "batruc" ? T("ao abrir: usa a peça (.batruc.txt) e a seed (8 hexadecimais) daqui")
+                        : ab == "risco" ? T("ao abrir: usa o projeto .risco e a seed decimal daqui")
                         : ab == "modular" || ab == "seed" ? T("ao abrir: usa a seed daqui (número decimal)")
                         : ab == "navalha" ? T("ao abrir: usa o projeto daqui (.navalha ou .zip)")
                                           : T("ao abrir: ainda não aceita peça nem seed");
@@ -675,6 +676,11 @@ private:
             if (a.e.abertura == "batruc") {
                 if (peca.isNotEmpty() && juce::File(peca).existsAsFile()) extras.addArray({ "--abrir", peca });
                 if (seed.length() == 8 && seed.containsOnly("0123456789ABCDEF")) extras.addArray({ "--seed", seed });
+            } else if (a.e.abertura == "risco") {
+                if (peca.isNotEmpty() && juce::File(peca).hasFileExtension(".risco") && juce::File(peca).existsAsFile())
+                    extras.addArray({ "--abrir", peca });
+                if (seed.isNotEmpty() && seed.length() <= 20 && seed.containsOnly("0123456789"))
+                    extras.addArray({ "--seed", seed });
             } else if (a.e.abertura == "modular" && seed.isNotEmpty() && seed.containsOnly("0123456789")) {
                 extras.add(seed);
             } else if (a.e.abertura == "seed" && seed.isNotEmpty() && seed.containsOnly("0123456789")) {
@@ -889,11 +895,12 @@ private:
     }
 
     void escolherPeca(int i) {
-        const bool batruc = apps_[static_cast<size_t>(i)].e.abertura == "batruc";
+        const auto& opening = apps_[static_cast<size_t>(i)].e.abertura;
         chooser_ = std::make_unique<juce::FileChooser>(T("Escolher peça de") + " " + apps_[static_cast<size_t>(i)].e.nome,
                                                        juce::File(regencia_[i]->peca).getParentDirectory(),
-                                                       batruc ? "*.batruc.txt"
-                                                       : apps_[static_cast<size_t>(i)].e.abertura == "navalha" ? "*.navalha;*.zip" : "*");
+                                                       opening == "batruc" ? "*.batruc.txt"
+                                                       : opening == "navalha" ? "*.navalha;*.zip"
+                                                       : opening == "risco" ? "*.risco" : "*");
         juce::Component::SafePointer<Palco> self(this);
         chooser_->launchAsync(juce::FileBrowserComponent::openMode | juce::FileBrowserComponent::canSelectFiles,
                               [self, i](const juce::FileChooser& fc) {

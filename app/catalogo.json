@@ -46,10 +46,17 @@
     },
     {
       "id": "risco", "nome": "Risco", "grupo": "B",
-      "args": [], "abertura": "",
-      "nota": "só o som (receptor ainda não instalado)",
+      "repositorio": "lucioaraujo/risco",
+      "pagina": "https://lucioaraujo.github.io/risco/",
+      "args": ["--maestruc"], "abertura": "risco",
+      "nota": "projeto .risco, seed decimal, tocar/parar, BPM, mixer",
       "padraoSom": "Risco",
-      "desenvolvimento": { "comando": "RISCO/run", "processo": "Release/Risco" }
+      "instalado": {
+        "linux": { "programa": "/usr/bin/Risco", "pacote": "risco" },
+        "windows": { "pasta": "Risco", "programa": "Risco.exe" },
+        "macos": { "app": "Risco.app" }
+      },
+      "desenvolvimento": { "comando": "RISCO/run", "processo": "/.local-build/run/Risco" }
     },
     {
       "id": "navalha2", "nome": "Navalha 2", "grupo": "A",

@@ -4,7 +4,10 @@
 avance com a proposta"). Base: o levantamento de conexões da família (documento interno).
 Implementações de referência: [`maestruc_link.py`](maestruc_link.py) (lado do
 Maestruc e instrumento simulado) e [`receptor/MaestrucLink.h`](receptor/MaestrucLink.h)
-(receptor para apps JUCE). Nenhum instrumento implementa ainda.
+(receptor para apps JUCE). O Risco declara transporte, BPM, seed decimal,
+abertura de projeto `.risco`, mixer e áudio quando a ponte está disponível.
+O canal de áudio entrega um par estéreo. Os cinco canais internos e o
+MASTER são controláveis pelo mixer do protocolo.
 
 ## 1. Princípios
 
